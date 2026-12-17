@@ -1,5 +1,7 @@
 # De Drie Theaterwetten
 
+[Go to the nicely rendered website](https://richelbilderbeek.github.io/dedrietheaterwetten/).
+
 Branch|[![Travis CI logo](pics/TravisCI.png)](https://travis-ci.org)
 ---|---
 `master`|[![Build Status](https://travis-ci.org/richelbilderbeek/DeDrieTheaterwetten.svg?branch=master)](https://travis-ci.org/richelbilderbeek/DeDrieTheaterwetten)
