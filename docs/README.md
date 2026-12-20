@@ -1,6 +1,6 @@
 # De Drie Theaterwetten
 
-Branch|[![Travis CI logo](https://raw.githubusercontent.com/richelbilderbeek/dedrietheaterwetten/master/pics/TravisCI.png)](https://travis-ci.org)
+Branch|[![Travis CI logo](https://raw.githubusercontent.com/richelbilderbeek/dedrietheaterwetten/main/pics/TravisCI.png)](https://travis-ci.org)
 ---|---
 `master`|[![Build Status](https://travis-ci.org/richelbilderbeek/DeDrieTheaterwetten.svg?branch=master)](https://travis-ci.org/richelbilderbeek/DeDrieTheaterwetten)
 `develop`|[![Build Status](https://travis-ci.org/richelbilderbeek/DeDrieTheaterwetten.svg?branch=develop)](https://travis-ci.org/richelbilderbeek/DeDrieTheaterwetten)
@@ -31,7 +31,7 @@ for x in *.wmv; do avconv -i "$x" -flags +ilme+ildct+alt "`basename "$x" .wmv`.o
 
 ## License
 
-![Licensed under CC-BY-NC_SA](https://raw.githubusercontent.com/richelbilderbeek/dedrietheaterwetten/master/License.png)
+![Licensed under CC-BY-NC_SA](https://raw.githubusercontent.com/richelbilderbeek/dedrietheaterwetten/main/License.png)
 
 The movie is licensed under [CC-BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode), which is not yet explicitly visible in the movie.
 
