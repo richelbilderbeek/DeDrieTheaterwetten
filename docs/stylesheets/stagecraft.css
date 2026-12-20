@@ -1,0 +1,300 @@
+/*
+ * Stagecraft theme:
+ * a dark theatre with red velvet curtains at the sides,
+ * a curtain valance with gold trim as the header,
+ * a warm spotlight on the text,
+ * and a wooden stage floor as the footer.
+ */
+
+:root,
+[data-md-color-scheme="default"] {
+  --stage_black: #0e0b0a;
+  --wing_black: #17120f;
+  --velvet_red: #8b1a1a;
+  --dark_velvet_red: #4a0b0b;
+  --gold: #d4a64a;
+  --light_gold: #f0cf86;
+  --warm_white: #f3e9d8;
+  --dim_warm_white: #c9bba5;
+  --spotlight_amber: rgba(255, 196, 110, 0.10);
+  --floor_brown: #5a3b22;
+  --dark_floor_brown: #3b2414;
+
+  --md-default-bg-color: var(--stage_black);
+  --md-default-bg-color--light: #14100e;
+  --md-default-bg-color--lighter: #1b1613;
+  --md-default-bg-color--lightest: #241d18;
+  --md-default-fg-color: var(--warm_white);
+  --md-default-fg-color--light: var(--dim_warm_white);
+  --md-default-fg-color--lighter: #8f8372;
+  --md-default-fg-color--lightest: #3a322b;
+
+  --md-primary-fg-color: var(--velvet_red);
+  --md-primary-fg-color--light: var(--velvet_red);
+  --md-primary-fg-color--dark: var(--dark_velvet_red);
+  --md-primary-bg-color: var(--warm_white);
+  --md-primary-bg-color--light: var(--dim_warm_white);
+
+  --md-accent-fg-color: var(--light_gold);
+  --md-accent-fg-color--transparent: rgba(240, 207, 134, 0.1);
+  --md-accent-bg-color: var(--stage_black);
+
+  --md-typeset-color: var(--warm_white);
+  --md-typeset-a-color: var(--gold);
+  --md-typeset-mark-color: rgba(212, 166, 74, 0.3);
+
+  --md-code-fg-color: var(--warm_white);
+  --md-code-bg-color: #1a1411;
+  --md-code-hl-color: rgba(212, 166, 74, 0.15);
+
+  --md-footer-fg-color: var(--warm_white);
+  --md-footer-fg-color--light: var(--dim_warm_white);
+  --md-footer-fg-color--lighter: #a8977f;
+  --md-footer-bg-color: var(--dark_floor_brown);
+  --md-footer-bg-color--dark: var(--dark_floor_brown);
+
+  --md-admonition-fg-color: var(--warm_white);
+  --md-admonition-bg-color: var(--wing_black);
+
+  --theatre_serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+
+  color-scheme: dark;
+}
+
+/* The stage: a warm spotlight from above on a dark theatre */
+body {
+  background-color: var(--stage_black);
+  background-image: radial-gradient(
+    ellipse 55% 70% at 50% 0%,
+    var(--spotlight_amber) 0%,
+    rgba(255, 196, 110, 0.03) 55%,
+    rgba(0, 0, 0, 0) 75%
+  );
+  background-attachment: fixed;
+}
+
+/* Red velvet side curtains, only on wide screens */
+@media screen and (min-width: 76.25em) {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 2.2vw;
+    pointer-events: none;
+    z-index: 3;
+    background: repeating-linear-gradient(
+      to right,
+      var(--dark_velvet_red) 0,
+      var(--velvet_red) 0.45vw,
+      #a52222 0.6vw,
+      var(--velvet_red) 0.75vw,
+      var(--dark_velvet_red) 1.1vw
+    );
+  }
+  body::before {
+    left: 0;
+    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.7);
+  }
+  body::after {
+    right: 0;
+    box-shadow: -6px 0 18px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Header: the curtain valance, with folds and a gold trim */
+.md-header {
+  color: var(--warm_white);
+  background-color: var(--velvet_red);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--dark_velvet_red) 0,
+    var(--velvet_red) 18px,
+    #a52222 26px,
+    var(--velvet_red) 34px,
+    var(--dark_velvet_red) 52px
+  );
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+}
+
+.md-header--shadow {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+}
+
+.md-header__title {
+  font-family: var(--theatre_serif);
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.md-header__button.md-logo img {
+  background-color: var(--warm_white);
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+/* Navigation drawer on small screens */
+.md-nav--primary .md-nav__title,
+.md-nav--primary .md-nav__title[for="__drawer"] {
+  background-color: var(--velvet_red);
+  color: var(--warm_white);
+}
+
+/* Navigation items read like cues on a cue sheet: Q1, Q2, ... */
+.md-nav--primary > .md-nav__list {
+  counter-reset: cue;
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link::before {
+  counter-increment: cue;
+  content: "Q" counter(cue);
+  display: inline-block;
+  min-width: 2.2em;
+  margin-right: 0.4em;
+  padding: 0 0.3em;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  color: var(--gold);
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus,
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--light_gold);
+}
+
+/* Headings: serif, gold, like a theatre programme */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--theatre_serif);
+  color: var(--light_gold);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.md-typeset h1 {
+  text-align: center;
+  font-size: 2.3em;
+  text-shadow: 0 0 18px rgba(255, 196, 110, 0.35);
+}
+
+/* A gold ornament under the page title */
+.md-typeset h1::after {
+  content: "\2726  \2726  \2726";
+  display: block;
+  margin-top: 0.3em;
+  color: var(--gold);
+  font-size: 0.4em;
+  letter-spacing: 0.5em;
+}
+
+.md-typeset h2 {
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid rgba(212, 166, 74, 0.45);
+}
+
+/* Links: gold, lighting up like a lamp when pointed at */
+.md-typeset a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 166, 74, 0.45);
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--light_gold);
+  text-shadow: 0 0 8px rgba(255, 196, 110, 0.7);
+}
+
+/* Lists: a small stage light instead of a bullet */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.55em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background-color: var(--light_gold);
+  box-shadow: 0 0 6px 2px rgba(255, 196, 110, 0.6);
+}
+
+/* Images get a gold frame, like a proscenium */
+.md-typeset img {
+  border: 2px solid var(--gold);
+  padding: 2px;
+  background-color: var(--wing_black);
+}
+
+/* Code and tables: like a cue sheet in the dark wings */
+.md-typeset code,
+.md-typeset pre > code {
+  border: 1px solid #3a2a1c;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--gold);
+  background-color: var(--wing_black);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--dark_velvet_red);
+  color: var(--light_gold);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--gold);
+  background-color: var(--wing_black);
+}
+
+/* Search box */
+.md-search__form {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.md-search__input::placeholder {
+  color: var(--dim_warm_white);
+}
+
+/* Footer: the wooden stage floor */
+.md-footer,
+.md-footer-meta {
+  background-color: var(--dark_floor_brown);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--floor_brown) 0,
+    var(--floor_brown) 14px,
+    var(--dark_floor_brown) 15px,
+    var(--dark_floor_brown) 16px
+  );
+}
+
+.md-footer {
+  border-top: 3px solid var(--gold);
+}
+
+.md-top {
+  background-color: var(--velvet_red);
+  color: var(--warm_white);
+  border: 1px solid var(--gold);
+}
+
+/* Selected text: lit by an amber gel */
+::selection {
+  background-color: rgba(240, 160, 60, 0.55);
+  color: var(--stage_black);
+}

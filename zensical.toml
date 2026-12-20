@@ -9,6 +9,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Stagecraft theme: red velvet curtains, gold trim, a spotlight and a wooden stage floor
+extra_css = [
+  "stylesheets/stagecraft.css",
+]
+
 nav = [
   { "Start" = "README.md" },
 ]
@@ -16,7 +21,8 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "orange"
+palette.primary = "red"
+palette.accent = "amber"
 
 favicon = "r_written.svg"
 logo = "r_written.svg"
