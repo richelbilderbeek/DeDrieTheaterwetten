@@ -1,6 +1,6 @@
 [project]
 site_name = "De Drie Theaterwetten"
-site_url = "https://richelbilderbeek.github.io/dedrietheaterwetten/"
+site_url = "https://richelbilderbeek.github.io/DeDrieTheaterwetten/"
 repo_url = "https://github.com/richelbilderbeek/dedrietheaterwetten"
 edit_uri = "blob/main/docs/"
 
@@ -9,7 +9,7 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
-# Stagecraft theme: red velvet curtains, gold trim, a spotlight and a wooden stage floor
+# Stagecraft theme: truss with lamps, cables, a microphone, a lighting desk and a sound desk
 extra_css = [
   "stylesheets/stagecraft.css",
 ]
@@ -21,7 +21,7 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "red"
+palette.primary = "black"
 palette.accent = "amber"
 
 favicon = "r_written.svg"

@@ -1,6 +1,6 @@
 # De Drie Theaterwetten
 
-[Go to the nicely rendered website](https://richelbilderbeek.github.io/dedrietheaterwetten/).
+[Go to the nicely rendered website](https://richelbilderbeek.github.io/DeDrieTheaterwetten/).
 
 'De Drie Theaterwetten' is a video created by Richel Bilderbeek as an example for the course 'Stagecraft', module 'Movie'.
 
