@@ -34,8 +34,3 @@ for x in *.wmv; do avconv -i "$x" -flags +ilme+ildct+alt "`basename "$x" .wmv`.o
 ![Licensed under CC-BY-NC_SA](https://raw.githubusercontent.com/richelbilderbeek/dedrietheaterwetten/main/License.png)
 
 The movie is licensed under [CC-BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode), which is not yet explicitly visible in the movie.
-
-
-## Source code
-
-The source code is at [https://github.com/richelbilderbeek/dedrietheaterwetten](https://github.com/richelbilderbeek/dedrietheaterwetten).
